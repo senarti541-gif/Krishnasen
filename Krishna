@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BHOOMI ❤️ VALENTINE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#2b1c3f,#0b0614 70%);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+text-align:center;
+color:#fff;
+}
+
+.box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(16px);
+padding:28px;
+border-radius:24px;
+width:340px;
+box-shadow:0 30px 70px rgba(0,0,0,.7);
+}
+
+.hidden{display:none}
+
+button{
+padding:13px 24px;
+margin:12px;
+border:none;
+border-radius:30px;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+}
+
+.yes{ackground:#ff2f6d;
+color:#fff;
+}
+
+.card{
+background:rgba(255,255,255,.14);
+margin:14px 0;
+padding:14px;
+border-radius:20px;
+font-weight:800;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+.card:hover{
+background:rgba(255,255,255,.25);
+transform:scale(1.05);
+}
+
+img{
+width:140px;
+border-radius:20px;
+margin:14px;
+}
+
+.heart{
+position:fixed;
+font-size:16px;
+opacity:.6;
+animation:floatUp 9s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:.6}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+.message{
+font-size:18px;
+margin:15px 0;
+font-weight:bold;
+color:#ffb6d9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="step0">
+<h2>TAP TO START 💖</h2>
+<button class="yes" onclick="start()">START ❤️</button>
+</div>
+
+<div class="box hidden" id="step1">
+<h2>BHOOMI, WILL YOU BE MY VALENTINE?</h2>
+<button id="yesBtn" class="yes" onclick="nextStep(2)">YES ❤️</button>
+<button id="noBtn" onclick="noClick()">NO 😜</button>
+<p id="funny"></p>
+</div>
+
+<div class="box hidden" id="step2">
+<h2>SURPRISE 🎁</h2>
+<div class="card" onclick="openGift()">OPEN 🎁</div>
+
+<div id="giftBox" class="hidden">
+<div class="card">🌹 ROSE</div>
+<div class="card">🍫 CHOCOLATE</div>
+<div class="card">🧸 TEDDY</div>
+<div class="message">ONLY FOR YOU ❤️</div>
+</div>
+</div>
+
+<div class="box hidden" id="step3">
+<h2>YOU MADE ME THE HAPPIEST! 💕</h2>
+<p class="message">Thank you for saying YES!</p>
+<button class="yes" onclick="celebration()">SEE THE MAGIC ✨</button>
+</div>
+
+<script>
+const funnyMessages = [
+  "Haha, nice try! 😏",
+  "I know you didn't mean that 💔",
+  "Try again? 🥺",
+  "Come on, say YES! ❤️",
+  "Don't be shy 😌",
+  "You know you want to! 😉"
+];
+
+let noClickCount = 0;
+
+function start() {
+  document.getElementById('step0').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+}
+
+function nextStep(step) {
+  if (step === 2) {
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+  } else if (step === 3) {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+  }
+}
+
+function noClick() {
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const message = document.getElementById('funny');
+  
+  noClickCount++;
+  message.textContent = funnyMessages[noClickCount % funnyMessages.length];
+  
+  yesBtn.style.padding = (13 + noClickCount * 5) + 'px ' + (24 + noClickCount * 8) + 'px';
+  yesBtn.style.fontSize = (15 + noClickCount * 2) + 'px';
+  
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = Math.random() * 200 + 'px';
+  noBtn.style.top = Math.random() * 200 + 'px';
+}
+
+function openGift() {
+  const giftBox = document.getElementById('giftBox');
+  giftBox.classList.remove('hidden');
+  createHearts();
+  setTimeout(() => {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+  }, 2000);
+}
+
+function createHearts() {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '-20px';
+      document.body.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 9000);
+    }, i * 100);
+  }
+}
+
+function celebration() {
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => createHearts(), i * 50);
+  }
+}
+</script>
+
+</body>
+</html>
